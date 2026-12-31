@@ -30,6 +30,9 @@ draft: true # optional, hides it from the live site
 Your text in Markdown.
 ```
 
+New articles and projects get a default illustration. To draw your own, add an SVG block for the file
+name in `src/components/Cover.astro`.
+
 Push to `main` and the site updates itself in a few minutes. Projects work the same way in
 `src/content/projects`; the map on the home page is drawn in `src/components/ProjectMap.astro`.
 

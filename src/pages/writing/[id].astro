@@ -2,42 +2,76 @@
 import type { GetStaticPaths } from 'astro';
 import { getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import Cover from '../../components/Cover.astro';
 import ShareButton from '../../components/ShareButton.astro';
-import { formatDate, getArticles } from '../../site';
+import { formatDate, getArticles, readingTime } from '../../site';
 
-export const getStaticPaths = (async () =>
-  (await getArticles()).map((article) => ({
+export const getStaticPaths = (async () => {
+  const articles = await getArticles();
+  return articles.map((article, i) => ({
     params: { id: article.id },
-    props: { article },
-  }))) satisfies GetStaticPaths;
+    // The articles that follow this one, wrapping round to the newest.
+    props: { article, more: [...articles.slice(i + 1), ...articles.slice(0, i)].slice(0, 3) },
+  }));
+}) satisfies GetStaticPaths;
 
-const { article } = Astro.props;
+const { article, more } = Astro.props;
 const { title, summary, published, updated, topic } = article.data;
-const { Content } = await render(article);
+const { Content, headings } = await render(article);
 const project = article.data.project && (await getEntry(article.data.project));
 ---
 
 <Base title={title} description={summary} type="article" published={published}>
   <article>
-    <header class="page-head band">
-      <h1>{title}</h1>
-      <p>{summary}</p>
-      <p class="byline">
-        {topic},{' '}
-        <time datetime={published.toISOString().slice(0, 10)}>{formatDate(published)}</time>
-        {updated && <span>(updated {formatDate(updated)})</span>}
-      </p>
-    </header>
-    <div class="band prose">
-      <Content />
-    </div>
-    <footer class="band article-end">
-      {project && (
-        <p>
-          The code comes from <a href={`/projects/${project.id}/`}>{project.data.title}</a>.
+    <header class="page-head band split">
+      <div>
+        <h1>{title}</h1>
+        <p>{summary}</p>
+        <p class="byline">
+          {topic},{' '}
+          <time datetime={published.toISOString().slice(0, 10)}>{formatDate(published)}</time>,{' '}
+          {readingTime(article)}
+          {updated && <span>(updated {formatDate(updated)})</span>}
         </p>
-      )}
-      <ShareButton title={title} />
-    </footer>
+      </div>
+      <Cover id={article.id} />
+    </header>
+    <div class="band with-aside">
+      <aside>
+        <nav aria-labelledby="contents">
+          <h2 id="contents">In this article</h2>
+          <ul>
+            {headings
+              .filter(({ depth }) => depth === 2)
+              .map(({ slug, text }) => (
+                <li>
+                  <a href={`#${slug}`}>{text}</a>
+                </li>
+              ))}
+          </ul>
+        </nav>
+      </aside>
+      <div class="prose">
+        <Content />
+        <footer>
+          {project && (
+            <p>
+              The code comes from <a href={`/projects/${project.id}/`}>{project.data.title}</a>.
+            </p>
+          )}
+          <ShareButton title={title} />
+        </footer>
+      </div>
+    </div>
   </article>
+  {more.length > 0 && (
+    <section class="band tint">
+      <div class="section-head">
+        <h2>Keep reading</h2>
+        <a href="/writing/">All articles</a>
+      </div>
+      <ArticleList articles={more} level="h3" />
+    </section>
+  )}
 </Base>

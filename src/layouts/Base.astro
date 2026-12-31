@@ -62,8 +62,9 @@ const nav = [
       Skip to content
     </a>
     <header class="site-header band">
-      <a class="brand" href="/" aria-label={`RRR, ${site.name}, home`}>
-        RRR
+      <a class="brand" href="/">
+        <img src="/favicon.svg" alt="" width="40" height="40" />
+        <span>{site.name}</span>
       </a>
       <nav aria-label="Main">
         {nav.map(({ href, label }) => (
@@ -77,7 +78,11 @@ const nav = [
       <slot />
     </main>
     <footer class="site-footer band">
-      <p>{site.name}</p>
+      <p>
+        <strong>{site.name}</strong>
+        <br />
+        Articles and projects you can run yourself.
+      </p>
       <nav aria-label="Footer">
         <a href={site.github}>GitHub</a>
         <a href="/rss.xml">RSS feed</a>

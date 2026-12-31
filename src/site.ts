@@ -28,3 +28,30 @@ export async function getArticles() {
 export async function getProjects() {
   return (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 }
+
+/** Tools used in the public projects, grouped as on the project map. */
+export const skills = [
+  {
+    area: 'Cloud and delivery',
+    tools: [
+      'AWS',
+      'Google Cloud',
+      'Terraform',
+      'Kubernetes',
+      'Helm',
+      'Argo CD',
+      'GitHub Actions',
+      'Jenkins',
+      'Prometheus',
+      'CloudWatch',
+    ],
+  },
+  { area: 'Back end', tools: ['Java', 'Spring Boot', 'Spring AI', 'Python', 'FastAPI', 'Flask'] },
+  {
+    area: 'Front end and mobile',
+    tools: ['React', 'Angular', 'TypeScript', 'Kotlin', 'Jetpack Compose'],
+  },
+];
+
+export const readingTime = ({ body = '' }: { body?: string }) =>
+  `${Math.max(1, Math.round(body.split(/\s+/).length / 220))} min read`;

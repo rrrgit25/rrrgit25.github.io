@@ -1,28 +1,29 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { formatDate } from '../site';
+import Cover from './Cover.astro';
+import { readingTime } from '../site';
 
 interface Props {
   articles: CollectionEntry<'writing'>[];
   level?: 'h2' | 'h3';
+  /** Shows the first article large, beside its illustration. */
+  feature?: boolean;
 }
-const { articles, level: Heading = 'h2' } = Astro.props;
+const { articles, level: Heading = 'h2', feature = false } = Astro.props;
 ---
 
-<ul class="rows">
-  {articles.map(({ id, data }) => (
-    <li>
-      <p class="meta">
-        {data.topic}
-        <time datetime={data.published.toISOString().slice(0, 10)}>
-          {formatDate(data.published)}
-        </time>
-      </p>
+<ul class:list={['cards', { feature }]}>
+  {articles.map((article) => (
+    <li class="card">
+      <Cover id={article.id} />
       <div>
+        <p class="meta">
+          {article.data.topic}, {readingTime(article)}
+        </p>
         <Heading>
-          <a href={`/writing/${id}/`}>{data.title}</a>
+          <a href={`/writing/${article.id}/`}>{article.data.title}</a>
         </Heading>
-        <p>{data.summary}</p>
+        <p>{article.data.summary}</p>
       </div>
     </li>
   ))}

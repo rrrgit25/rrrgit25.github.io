@@ -1,5 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import Cover from './Cover.astro';
+import Tags from './Tags.astro';
 
 interface Props {
   projects: CollectionEntry<'projects'>[];
@@ -8,14 +10,17 @@ interface Props {
 const { projects, level: Heading = 'h2' } = Astro.props;
 ---
 
-<ul class="project-grid">
+<ul class="cards">
   {projects.map(({ id, data }) => (
-    <li>
-      <Heading>
-        <a href={`/projects/${id}/`}>{data.title}</a>
-      </Heading>
-      <p>{data.summary}</p>
-      <p class="stack">{data.stack.join(', ')}</p>
+    <li class="card">
+      <Cover id={id} />
+      <div>
+        <Heading>
+          <a href={`/projects/${id}/`}>{data.title}</a>
+        </Heading>
+        <p>{data.summary}</p>
+        <Tags items={data.stack.slice(0, 4)} />
+      </div>
     </li>
   ))}
 </ul>

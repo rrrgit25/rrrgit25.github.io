@@ -1,0 +1,311 @@
+---
+// Decorative illustration for an article or project, chosen by its id.
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const drawn = [
+  'build-once-promote-the-digest',
+  'when-should-an-alert-wake-you',
+  'what-does-missing-data-mean',
+  'test-your-course-content',
+  'devopspro',
+  'sample-web',
+  'rath-gpt',
+  'devops-academy',
+  'interviewly',
+  'react-demo',
+];
+const lights = Array.from({ length: 9 }, (_, i) => ({
+  x: 172 + (i % 3) * 28,
+  y: 66 + Math.floor(i / 3) * 52,
+  on: i === 4,
+}));
+const wave = [14, 30, 46, 24, 38, 18];
+---
+
+<svg
+  class="cover"
+  viewBox="0 0 400 230"
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+  focusable="false"
+>
+  {id === 'build-once-promote-the-digest' && (
+    <>
+      <rect width="400" height="230" fill="#ffd21f" />
+      <path d="M0 176H400V230H0Z" fill="#f0b90a" />
+      <path d="M0 176H400" stroke="#0a1f55" stroke-width="8" />
+      {[34, 152, 270].map((x) => (
+        <g>
+          <rect x={x} y="92" width="96" height="72" rx="5" fill="#1249bd" />
+          <path d={`M${x + 72} 92h19a5 5 0 0 1 5 5v62a5 5 0 0 1-5 5H${x + 72}Z`} fill="#0c3695" />
+          <path
+            d={`M${x + 16} 104v48M${x + 32} 104v48M${x + 48} 104v48M${x + 64} 104v48M${x + 80} 104v48`}
+            stroke="#6f9bff"
+            stroke-width="5"
+            stroke-linecap="round"
+          />
+          <circle cx={x + 22} cy="176" r="11" fill="#fff" stroke="#0a1f55" stroke-width="6" />
+          <circle cx={x + 74} cy="176" r="11" fill="#fff" stroke="#0a1f55" stroke-width="6" />
+        </g>
+      ))}
+      <path
+        d="M82 66Q82 40 108 40H292Q318 40 318 66M304 54l14 14 14-14"
+        fill="none"
+        stroke="#0a1f55"
+        stroke-width="8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </>
+  )}
+  {id === 'when-should-an-alert-wake-you' && (
+    <>
+      <rect width="400" height="230" fill="#0a1f55" />
+      <circle cx="346" cy="54" r="34" fill="#fff" />
+      <circle cx="332" cy="44" r="32" fill="#0a1f55" />
+      <path
+        d="M52 48h.1M96 88h.1M70 140h.1M262 40h.1M350 134h.1M130 34h.1"
+        stroke="#fff"
+        stroke-width="6"
+        stroke-linecap="round"
+      />
+      <path d="M0 200Q100 176 200 192T400 180V230H0Z" fill="#1249bd" />
+      <circle cx="200" cy="176" r="16" fill="#f0b90a" />
+      <path
+        d="M200 48c-34 0-48 26-48 56 0 34-8 46-20 60h136c-12-14-20-26-20-60 0-30-14-56-48-56Z"
+        fill="#ffd21f"
+      />
+      <path d="M200 48c34 0 48 26 48 56 0 34 8 46 20 60h-40c4-40 4-92-28-116Z" fill="#f0b90a" />
+      <circle cx="200" cy="44" r="9" fill="#ffd21f" />
+      <path
+        d="M122 74q-16 24-10 52M100 62q-24 34-14 76M278 74q16 24 10 52M300 98q6 20 0 40"
+        fill="none"
+        stroke="#ffa9ba"
+        stroke-width="7"
+        stroke-linecap="round"
+      />
+    </>
+  )}
+  {id === 'what-does-missing-data-mean' && (
+    <>
+      <rect width="400" height="230" fill="#ffa9ba" />
+      <path d="M160 178h80l12 34H148Z" fill="#c9566f" />
+      <rect x="70" y="28" width="260" height="154" rx="14" fill="#0a1f55" />
+      <rect x="84" y="42" width="232" height="126" rx="6" fill="#12307c" />
+      <path
+        d="M84 106H116l12-34 20 70 16-54 10 18h26"
+        fill="none"
+        stroke="#ffd21f"
+        stroke-width="8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M222 106H306"
+        stroke="#8fb0ff"
+        stroke-width="8"
+        stroke-linecap="round"
+        stroke-dasharray="1 20"
+      />
+      <path d="M120 212H280" stroke="#0a1f55" stroke-width="10" stroke-linecap="round" />
+    </>
+  )}
+  {id === 'test-your-course-content' && (
+    <>
+      <rect width="400" height="230" fill="#bcd2ff" />
+      <rect x="74" y="44" width="268" height="160" rx="12" fill="#7ea4f5" />
+      <rect x="62" y="32" width="268" height="160" rx="12" fill="#0a1f55" />
+      <path d="M62 58V44a12 12 0 0 1 12-12H318a12 12 0 0 1 12 12V58Z" fill="#1249bd" />
+      <path
+        d="M80 45h.1M96 45h.1M112 45h.1"
+        stroke="#fff"
+        stroke-width="8"
+        stroke-linecap="round"
+      />
+      {[84, 118, 152].map((y, i) => (
+        <>
+          <path
+            d={`M84 ${y}l8 8 14-16`}
+            fill="none"
+            stroke="#ffd21f"
+            stroke-width="7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d={`M128 ${y}h${[150, 100, 126][i]}`}
+            stroke="#8fb0ff"
+            stroke-width="9"
+            stroke-linecap="round"
+          />
+        </>
+      ))}
+    </>
+  )}
+  {id === 'devopspro' && (
+    <>
+      <rect width="400" height="230" fill="#1249bd" />
+      <circle cx="206" cy="112" r="92" fill="#2f66da" />
+      <path d="M0 186H400" stroke="#0a1f55" stroke-width="10" />
+      <path d="M138 140L74 172l16 12 74-20Z" fill="#d99f00" />
+      <path d="M206 158v26M228 158v26" stroke="#ffa9ba" stroke-width="6" />
+      <path
+        d="M250 46c-26 0-40 16-46 38-30 6-66 28-74 56 24 28 98 32 126-6 14-18 12-38 18-50 4-22-6-38-24-38Z"
+        fill="#ffd21f"
+      />
+      <path d="M150 120c26-18 56-18 76 4-14 28-50 32-90 20Z" fill="#f0b90a" />
+      <path d="M274 62l28 12-28 10Z" fill="#ff7f96" />
+      <circle cx="256" cy="68" r="6" fill="#0a1f55" />
+    </>
+  )}
+  {id === 'sample-web' && (
+    <>
+      <rect width="400" height="230" fill="#ffd21f" />
+      <path d="M0 200H400V230H0Z" fill="#f0b90a" />
+      <path d="M130 200H330L300 214H130Z" fill="#c99300" />
+      {[40, 92, 144].map((y) => (
+        <>
+          <rect x="96" y={y} width="208" height="46" rx="7" fill="#0a1f55" />
+          <path d={`M264 ${y}h33a7 7 0 0 1 7 7v32a7 7 0 0 1-7 7h-33Z`} fill="#12307c" />
+          <path
+            d={`M114 ${y + 18}h34M114 ${y + 29}h34`}
+            stroke="#6f9bff"
+            stroke-width="5"
+            stroke-linecap="round"
+          />
+        </>
+      ))}
+      {lights.map(({ x, y, on }) => (
+        <circle cx={x + 6} cy={y - 3} r="8" fill={on ? '#ff7f96' : '#fff'} />
+      ))}
+      <circle cx="206" cy="115" r="16" fill="none" stroke="#ff7f96" stroke-width="4" opacity=".7" />
+    </>
+  )}
+  {id === 'rath-gpt' && (
+    <>
+      <rect width="400" height="230" fill="#0a1f55" />
+      <rect x="92" y="22" width="102" height="88" rx="12" fill="#fff" />
+      <path
+        d="M112 48h62M112 66h62M112 84h36"
+        stroke="#1249bd"
+        stroke-width="8"
+        stroke-linecap="round"
+      />
+      <rect x="206" y="22" width="102" height="88" rx="12" fill="#bcd2ff" />
+      <circle cx="282" cy="46" r="11" fill="#ffd21f" />
+      <path
+        d="M206 98l30-36 24 28 14-14 34 30a12 12 0 0 1-10 4H218a12 12 0 0 1-12-12Z"
+        fill="#1249bd"
+      />
+      <rect x="92" y="122" width="102" height="88" rx="12" fill="#ffa9ba" />
+      {wave.map((h, i) => (
+        <path
+          d={`M${113 + i * 12} ${166 - h / 2}v${h}`}
+          stroke="#0a1f55"
+          stroke-width="6"
+          stroke-linecap="round"
+        />
+      ))}
+      <rect x="206" y="122" width="102" height="88" rx="12" fill="#ffd21f" />
+      <path
+        d="M246 146l28 20-28 20Z"
+        fill="#0a1f55"
+        stroke="#0a1f55"
+        stroke-width="8"
+        stroke-linejoin="round"
+      />
+    </>
+  )}
+  {id === 'devops-academy' && (
+    <>
+      <rect width="400" height="230" fill="#ffa9ba" />
+      <rect x="146" y="26" width="126" height="230" rx="20" fill="#e27a90" />
+      <rect x="134" y="18" width="126" height="230" rx="20" fill="#0a1f55" />
+      <rect x="144" y="30" width="106" height="220" rx="11" fill="#fff" />
+      <rect x="154" y="42" width="86" height="58" rx="7" fill="#1249bd" />
+      <path
+        d="M166 58l12 12-12 12M188 84h22"
+        fill="none"
+        stroke="#ffd21f"
+        stroke-width="7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      {[122, 150, 178].map((y, i) => (
+        <>
+          <path d={`M158 ${y}h78`} stroke="#d3e0fb" stroke-width="10" stroke-linecap="round" />
+          <path
+            d={`M158 ${y}h${[66, 44, 22][i]}`}
+            stroke="#1249bd"
+            stroke-width="10"
+            stroke-linecap="round"
+          />
+        </>
+      ))}
+      <rect x="154" y="198" width="86" height="24" rx="7" fill="#ffd21f" />
+    </>
+  )}
+  {id === 'interviewly' && (
+    <>
+      <rect width="400" height="230" fill="#bcd2ff" />
+      <path
+        d="M88 30H232a16 16 0 0 1 16 16v66a16 16 0 0 1-16 16H132l-30 28v-28H88a16 16 0 0 1-16-16V46a16 16 0 0 1 16-16Z"
+        fill="#1249bd"
+      />
+      <path d="M100 64h118M100 90h74" stroke="#fff" stroke-width="10" stroke-linecap="round" />
+      <path
+        d="M186 100H314a16 16 0 0 1 16 16v54a16 16 0 0 1-16 16H300v28l-30-28H186a16 16 0 0 1-16-16v-54a16 16 0 0 1 16-16Z"
+        fill="#ffd21f"
+      />
+      <path
+        d="M212 143h.1M250 143h.1M288 143h.1"
+        stroke="#0a1f55"
+        stroke-width="15"
+        stroke-linecap="round"
+      />
+    </>
+  )}
+  {id === 'react-demo' && (
+    <>
+      <rect width="400" height="230" fill="#1249bd" />
+      <rect x="100" y="24" width="200" height="182" rx="16" fill="#fff" />
+      <path d="M100 66V40a16 16 0 0 1 16-16H284a16 16 0 0 1 16 16V66Z" fill="#ffd21f" />
+      <rect x="140" y="134" width="120" height="52" rx="10" fill="#ffa9ba" />
+      <path
+        d="M200 160V88M180 104l20-20 20 20"
+        fill="none"
+        stroke="#0a1f55"
+        stroke-width="10"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </>
+  )}
+  {!drawn.includes(id) && (
+    <>
+      <rect width="400" height="230" fill="#1249bd" />
+      <path
+        d="M-10 170H120Q160 170 160 130V100Q160 60 200 60H410"
+        fill="none"
+        stroke="#ffd21f"
+        stroke-width="16"
+      />
+      <path
+        d="M-10 60H60Q100 60 100 100V130Q100 170 140 170H410"
+        fill="none"
+        stroke="#ffa9ba"
+        stroke-width="16"
+      />
+      {[
+        [60, 170],
+        [250, 60],
+        [330, 60],
+        [290, 170],
+      ].map(([x, y]) => (
+        <circle cx={x} cy={y} r="18" fill="#fff" stroke="#0a1f55" stroke-width="8" />
+      ))}
+    </>
+  )}
+</svg>

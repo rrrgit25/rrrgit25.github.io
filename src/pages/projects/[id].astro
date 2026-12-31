@@ -3,6 +3,8 @@ import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ArticleList from '../../components/ArticleList.astro';
+import Cover from '../../components/Cover.astro';
+import Tags from '../../components/Tags.astro';
 import { getArticles, getProjects } from '../../site';
 
 export const getStaticPaths = (async () =>
@@ -18,25 +20,37 @@ const related = (await getArticles()).filter(({ data }) => data.project?.id === 
 ---
 
 <Base title={title} description={summary}>
-  <div class="page-head band">
-    <h1>{title}</h1>
-    <p>{summary}</p>
-    <p class="actions">
-      <a class="button" href={repo}>
-        View the code
-      </a>
-      {live && <a href={live}>Open the live site</a>}
-    </p>
+  <div class="page-head band split">
+    <div>
+      <h1>{title}</h1>
+      <p>{summary}</p>
+      <p class="actions">
+        <a class="button" href={repo}>
+          View the code
+        </a>
+        {live && (
+          <a class="button quiet" href={live}>
+            Open the live site
+          </a>
+        )}
+      </p>
+    </div>
+    <Cover id={project.id} />
   </div>
-  <div class="band prose">
-    <p>
-      <strong>Built with</strong> {stack.join(', ')}
-    </p>
-    <Content />
+  <div class="band with-aside">
+    <aside>
+      <h2>Built with</h2>
+      <Tags items={stack} />
+    </aside>
+    <div class="prose">
+      <Content />
+    </div>
   </div>
   {related.length > 0 && (
     <section class="band tint">
-      <h2 class="section-title">Articles from this project</h2>
+      <div class="section-head">
+        <h2>Articles from this project</h2>
+      </div>
       <ArticleList articles={related} level="h3" />
     </section>
   )}
