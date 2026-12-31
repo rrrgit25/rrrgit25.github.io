@@ -1,0 +1,37 @@
+---
+// A transit-style map: each line is a discipline, each station a project.
+const stations = [
+  { id: 'devops-academy', name: 'DevOps Academy', x: 80, y: 270, tx: 56, ty: 322, anchor: 'start' },
+  { id: 'devopspro', name: 'DevOpsPro', x: 190, y: 90, tx: 190, ty: 52, anchor: 'middle' },
+  { id: 'sample-web', name: 'sample-web', x: 400, y: 90, tx: 400, ty: 52, anchor: 'middle' },
+  { id: 'rath-gpt', name: 'Rath GPT', x: 500, y: 270, tx: 474, ty: 236, anchor: 'end' },
+  { id: 'interviewly', name: 'Interviewly', x: 500, y: 440, tx: 500, ty: 492, anchor: 'middle' },
+  { id: 'react-demo', name: 'React demo', x: 190, y: 440, tx: 190, ty: 492, anchor: 'middle' },
+] as const;
+---
+
+<svg class="map" viewBox="0 0 580 520" role="group" aria-label="Map of projects by discipline">
+  <g class="lines" aria-hidden="true">
+    <path class="cloud" d="M80 270V140Q80 90 130 90H450Q500 90 500 140V270"></path>
+    <path class="jvm" d="M80 270H493V440"></path>
+    <path class="front" d="M507 270V440H190"></path>
+    <text class="cloud" x="295" y="134" text-anchor="middle">
+      Cloud and delivery
+    </text>
+    <text class="jvm" x="385" y="308" text-anchor="middle">
+      Java and Kotlin
+    </text>
+    <text class="front" x="345" y="418" text-anchor="middle">
+      Front end
+    </text>
+  </g>
+  {stations.map(({ id, name, x, y, tx, ty, anchor }) => (
+    <a href={`/projects/${id}/`}>
+      <rect class="hit" x={x - 40} y={y - 40} width="80" height="80" />
+      <circle cx={x} cy={y} r="17" />
+      <text x={tx} y={ty} text-anchor={anchor}>
+        {name}
+      </text>
+    </a>
+  ))}
+</svg>

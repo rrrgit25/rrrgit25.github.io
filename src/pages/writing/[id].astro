@@ -1,0 +1,43 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ShareButton from '../../components/ShareButton.astro';
+import { formatDate, getArticles } from '../../site';
+
+export const getStaticPaths = (async () =>
+  (await getArticles()).map((article) => ({
+    params: { id: article.id },
+    props: { article },
+  }))) satisfies GetStaticPaths;
+
+const { article } = Astro.props;
+const { title, summary, published, updated, topic } = article.data;
+const { Content } = await render(article);
+const project = article.data.project && (await getEntry(article.data.project));
+---
+
+<Base title={title} description={summary} type="article" published={published}>
+  <article>
+    <header class="page-head band">
+      <h1>{title}</h1>
+      <p>{summary}</p>
+      <p class="byline">
+        {topic},{' '}
+        <time datetime={published.toISOString().slice(0, 10)}>{formatDate(published)}</time>
+        {updated && <span>(updated {formatDate(updated)})</span>}
+      </p>
+    </header>
+    <div class="band prose">
+      <Content />
+    </div>
+    <footer class="band article-end">
+      {project && (
+        <p>
+          The code comes from <a href={`/projects/${project.id}/`}>{project.data.title}</a>.
+        </p>
+      )}
+      <ShareButton title={title} />
+    </footer>
+  </article>
+</Base>

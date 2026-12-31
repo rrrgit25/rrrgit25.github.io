@@ -1,0 +1,43 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import { getArticles, getProjects } from '../../site';
+
+export const getStaticPaths = (async () =>
+  (await getProjects()).map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }))) satisfies GetStaticPaths;
+
+const { project } = Astro.props;
+const { title, summary, repo, live, stack } = project.data;
+const { Content } = await render(project);
+const related = (await getArticles()).filter(({ data }) => data.project?.id === project.id);
+---
+
+<Base title={title} description={summary}>
+  <div class="page-head band">
+    <h1>{title}</h1>
+    <p>{summary}</p>
+    <p class="actions">
+      <a class="button" href={repo}>
+        View the code
+      </a>
+      {live && <a href={live}>Open the live site</a>}
+    </p>
+  </div>
+  <div class="band prose">
+    <p>
+      <strong>Built with</strong> {stack.join(', ')}
+    </p>
+    <Content />
+  </div>
+  {related.length > 0 && (
+    <section class="band tint">
+      <h2 class="section-title">Articles from this project</h2>
+      <ArticleList articles={related} level="h3" />
+    </section>
+  )}
+</Base>

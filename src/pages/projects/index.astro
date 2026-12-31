@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import { getProjects } from '../../site';
+
+const description = 'Public projects by Rashmi Ranjan Rath, from Terraform to Android.';
+---
+
+<Base title="Projects" description={description}>
+  <div class="page-head band">
+    <h1>Projects</h1>
+    <p>Six public repositories. Each page says what the project does and what to look at first.</p>
+  </div>
+  <div class="band">
+    <ProjectList projects={await getProjects()} />
+  </div>
+</Base>

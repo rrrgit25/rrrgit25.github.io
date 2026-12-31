@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../site';
+
+interface Props {
+  articles: CollectionEntry<'writing'>[];
+  level?: 'h2' | 'h3';
+}
+const { articles, level: Heading = 'h2' } = Astro.props;
+---
+
+<ul class="rows">
+  {articles.map(({ id, data }) => (
+    <li>
+      <p class="meta">
+        {data.topic}
+        <time datetime={data.published.toISOString().slice(0, 10)}>
+          {formatDate(data.published)}
+        </time>
+      </p>
+      <div>
+        <Heading>
+          <a href={`/writing/${id}/`}>{data.title}</a>
+        </Heading>
+        <p>{data.summary}</p>
+      </div>
+    </li>
+  ))}
+</ul>

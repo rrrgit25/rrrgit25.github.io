@@ -1,0 +1,46 @@
+---
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<share-button data-title={title}>
+  <button type="button" class="button">
+    Share this article
+  </button>
+  <span role="status"></span>
+</share-button>
+
+<script>
+  // Opens the device's share sheet where there is one; otherwise copies the link.
+  class ShareButton extends HTMLElement {
+    connectedCallback() {
+      const status = this.querySelector('[role=status]')!;
+      const url = location.origin + location.pathname;
+      this.querySelector('button')!.addEventListener('click', async () => {
+        if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+          // Rejects when the reader closes the sheet, which needs no message.
+          await navigator.share({ title: this.dataset.title, url }).catch(() => {});
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(url);
+          status.textContent = 'Link copied';
+        } catch {
+          status.textContent = url;
+        }
+      });
+    }
+  }
+  customElements.define('share-button', ShareButton);
+</script>
+
+<style>
+  share-button {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+</style>

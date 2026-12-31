@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+  level?: 'h2' | 'h3';
+}
+const { projects, level: Heading = 'h2' } = Astro.props;
+---
+
+<ul class="project-grid">
+  {projects.map(({ id, data }) => (
+    <li>
+      <Heading>
+        <a href={`/projects/${id}/`}>{data.title}</a>
+      </Heading>
+      <p>{data.summary}</p>
+      <p class="stack">{data.stack.join(', ')}</p>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import { getArticles } from '../../site';
+
+const description =
+  'Short technical articles on delivery, monitoring and testing. Each one is based on code you can open and run.';
+---
+
+<Base title="Writing" description={description}>
+  <div class="page-head band">
+    <h1>Writing</h1>
+    <p>{description}</p>
+  </div>
+  <div class="band">
+    <ArticleList articles={await getArticles()} />
+  </div>
+</Base>

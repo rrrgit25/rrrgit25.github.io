@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectMap from '../components/ProjectMap.astro';
+import ArticleList from '../components/ArticleList.astro';
+import ProjectList from '../components/ProjectList.astro';
+import { getArticles, getProjects, site } from '../site';
+
+const articles = (await getArticles()).slice(0, 4);
+const projects = await getProjects();
+const personSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: Astro.site,
+  sameAs: [site.github],
+});
+---
+
+<Base>
+  <script type="application/ld+json" is:inline set:html={personSchema} />
+  <section class="hero band">
+    <div>
+      <h1>{site.name}</h1>
+      <p>
+        I build delivery pipelines, cloud infrastructure and the applications that run on them, and
+        share what the code teaches. The code is public, so you can run it yourself.
+      </p>
+      <p class="actions">
+        <a class="button" href="/writing/">
+          Read the articles
+        </a>
+        <a href={site.github}>See the code on GitHub</a>
+      </p>
+    </div>
+    <ProjectMap />
+  </section>
+  <section class="band">
+    <h2 class="section-title">Latest writing</h2>
+    <ArticleList articles={articles} level="h3" />
+  </section>
+  <section class="band tint">
+    <h2 class="section-title">Projects</h2>
+    <ProjectList projects={projects} level="h3" />
+  </section>
+</Base>

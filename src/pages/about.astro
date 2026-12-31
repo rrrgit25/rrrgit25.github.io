@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+
+<Base title="About" description={`About ${site.name} and this site.`}>
+  <div class="page-head band">
+    <h1>About</h1>
+    <p>I learn by building complete, working projects, then writing down what they show.</p>
+  </div>
+  <div class="band prose">
+    <h2>What I work with</h2>
+    <p>These are the tools used in my public projects.</p>
+    <ul>
+      <li>
+        <strong>Cloud and delivery:</strong> AWS, Google Cloud, Terraform, Kubernetes (k3s), Helm,
+        Argo CD, GitHub Actions, Jenkins, Prometheus and CloudWatch.
+      </li>
+      <li>
+        <strong>Back end:</strong> Java with Spring Boot, and Python with FastAPI and Flask.
+      </li>
+      <li>
+        <strong>Front end and mobile:</strong> React, Angular, and Kotlin with Jetpack Compose.
+      </li>
+    </ul>
+    <h2>Get in touch</h2>
+    <p>
+      Found a mistake or have a question about an article?{' '}
+      <a href={`${site.source}/issues`}>Open an issue on GitHub</a>. You can also follow new
+      articles through the <a href="/rss.xml">RSS feed</a>.
+    </p>
+    <h2>How this site is made</h2>
+    <p>
+      It is a static site built with Astro. Every change is type-checked and tested in a real
+      browser for accessibility, broken links and small screens before it is published to GitHub
+      Pages. It sets no cookies and has no analytics. <a href={site.source}>The source is public</a>
+      .
+    </p>
+  </div>
+</Base>
